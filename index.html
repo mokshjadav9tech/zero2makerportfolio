@@ -1,542 +1,707 @@
 
+===== FILE: index.html =====
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moksh Jadav | Portfolio</title>
-
-  <style>
-    :root {
-      --background: #101318;
-      --surface: #191e26;
-      --text: #f4f7fb;
-      --muted: #a8b2c1;
-      --blue: #42a5ff;
-      --border: #2b323d;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(16, 19, 24, 0.96);
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav {
-      max-width: 1100px;
-      margin: auto;
-      padding: 18px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo {
-      font-size: 22px;
-      font-weight: bold;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .logo span {
-      color: var(--blue);
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      transition: 0.3s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--blue);
-    }
-
-    .container {
-      width: min(1050px, 90%);
-      margin: auto;
-    }
-
-    .hero {
-      min-height: 75vh;
-      display: flex;
-      align-items: center;
-      background: linear-gradient(135deg, #101318, #17283b);
-      padding: 90px 0;
-    }
-
-    .hero-content {
-      max-width: 760px;
-    }
-
-    .eyebrow {
-      color: var(--blue);
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(42px, 7vw, 72px);
-      line-height: 1.12;
-      margin: 20px 0;
-    }
-
-    h1 span {
-      color: var(--blue);
-    }
-
-    .hero p,
-    .intro {
-      color: var(--muted);
-      max-width: 680px;
-      font-size: 17px;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 12px 22px;
-      background: var(--blue);
-      color: #101318;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 6px;
-      transition: 0.3s;
-    }
-
-    .button:hover {
-      background: #80c4ff;
-      transform: translateY(-2px);
-    }
-
-    section {
-      padding: 85px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-title {
-      font-size: 34px;
-      margin-bottom: 12px;
-    }
-
-    .section-title span {
-      color: var(--blue);
-    }
-
-    .intro {
-      margin-bottom: 35px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px;
-      transition: 0.3s;
-    }
-
-    .card:hover {
-      border-color: var(--blue);
-      transform: translateY(-4px);
-    }
-
-    .tag {
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .card h3 {
-      font-size: 21px;
-      margin: 12px 0;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .card-link {
-      display: inline-block;
-      margin-top: 18px;
-      color: var(--blue);
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .card-link:hover {
-      text-decoration: underline;
-    }
-
-    .about-text {
-      max-width: 800px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 30px;
-      max-width: 700px;
-    }
-
-    footer {
-      padding: 25px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    @media (max-width: 700px) {
-      nav {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .nav-links {
-        gap: 12px;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 60px 0;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | Moksh Jadav</title>
+<link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
 <header>
-  <nav>
-    <a href="#home" class="logo">MOKSH<span>.</span></a>
-
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#projects">Projects</a>
-      <a href="#learnings">Learnings</a>
-      <a href="#research">Research</a>
-      <a href="#about">About</a>
-      <a href="#connect">Connect</a>
-    </div>
-  </nav>
+<nav>
+  <a href="index.html" class="logo">MOKSH<span>.</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="learnings.html">Learnings</a>
+    <a href="research.html">Research</a>
+    <a href="about.html">About</a>
+    <a href="connect.html">Connect</a>
+  </div>
+</nav>
 </header>
 
 <main>
 
-  <!-- HOME -->
-  <section class="hero" id="home">
-    <div class="container hero-content">
-      <span class="eyebrow">Student · Maker · Curious Learner</span>
-      <h1>Building Ideas.<br><span>Creating Possibilities.</span></h1>
-      <p>
-        I enjoy exploring technology, experimenting with ideas,
-        researching new topics, and creating practical projects.
-        My journey is driven by curiosity, creativity, and a desire
-        to understand how things work.
-      </p>
-      <a href="#projects" class="button">Explore My Work</a>
+<section class="hero">
+  <div class="container hero-content">
+    <span class="eyebrow">Student · Maker · Curious Learner</span>
+    <h1>Building Ideas.<br><span>Creating Possibilities.</span></h1>
+    <p>
+      I enjoy exploring technology, experimenting with ideas,
+      researching new topics, and creating practical projects.
+      My journey is driven by curiosity, creativity, and a desire
+      to understand how things work.
+    </p>
+    <a href="projects.html" class="button">Explore My Work</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Explore My <span>Portfolio</span></h2>
+    <p class="intro">Discover my projects, learnings, research, and more.</p>
+
+    <div class="cards">
+      <article class="card">
+        <span class="tag">01</span>
+        <h3>Projects</h3>
+        <p>Ideas, experiments, and practical work in technology and making.</p>
+        <a class="card-link" href="projects.html">Explore Projects →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">02</span>
+        <h3>Learnings</h3>
+        <p>Topics and discoveries across technology, science, and creativity.</p>
+        <a class="card-link" href="learnings.html">Explore Learnings →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">03</span>
+        <h3>Research</h3>
+        <p>Research papers on practical topics and everyday life.</p>
+        <a class="card-link" href="research.html">Explore Research →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">04</span>
+        <h3>About Me</h3>
+        <p>More about my interests, activities, and approach to learning.</p>
+        <a class="card-link" href="about.html">Know More →</a>
+      </article>
     </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <h2 class="section-title">My <span>Projects</span></h2>
-      <p class="intro">
-        A collection of ideas, experiments, and projects that
-        represent my interest in technology and making.
-      </p>
-
-      <div class="cards">
-        <article class="card">
-          <span class="tag">Project</span>
-          <h3>LifeLink</h3>
-          <p>
-            A project focused on exploring an idea and presenting
-            its purpose, concept, and potential impact.
-          </p>
-        </article>
-
-        <article class="card">
-          <span class="tag">Electronics</span>
-          <h3>Arduino Projects</h3>
-          <p>
-            Hands-on experiments with Arduino, sensors, LEDs,
-            and electronic components to understand how
-            hardware and programming work together.
-          </p>
-        </article>
-
-        <article class="card">
-          <span class="tag">Research</span>
-          <h3>Research & Presentations</h3>
-          <p>
-            Exploring different subjects, organising information,
-            and communicating ideas through research-based work.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- LEARNINGS -->
-  <section id="learnings">
-    <div class="container">
-      <h2 class="section-title">My <span>Learnings</span></h2>
-      <p class="intro">
-        Exploring ideas, innovations, and discoveries across
-        technology, science, the environment, and creativity.
-      </p>
-
-      <div class="cards">
-
-        <article class="card">
-          <span class="tag">Artificial Intelligence</span>
-          <h3>Machine Learning & Deep Learning</h3>
-          <p>
-            Exploring how computers learn from data, identify
-            patterns, and make intelligent predictions. Understanding
-            neural networks, computer vision, logical thinking,
-            experimentation, and technological innovation.
-          </p>
-        </article>
-
-        <article class="card">
-          <span class="tag">Environment & Sustainability</span>
-          <h3>Environmental Responsibility</h3>
-          <p>
-            Understanding nature protection, environmental
-            conservation, biodiversity, tree plantation,
-            patience, dedication, and the importance of
-            creating a lasting positive impact.
-          </p>
-        </article>
-
-        <article class="card">
-          <span class="tag">Innovation & Entrepreneurship</span>
-          <h3>The Maker Movement</h3>
-          <p>
-            Exploring creativity, accessible technology,
-            hands-on experimentation, prototyping, learning
-            through failure, knowledge sharing, and
-            entrepreneurial thinking.
-          </p>
-        </article>
-
-        <article class="card">
-          <span class="tag">Advanced Materials</span>
-          <h3>Aerogel</h3>
-          <p>
-            Studying an extremely lightweight and porous material
-            known for its thermal insulation properties and
-            potential applications in aerospace, construction,
-            scientific research, and engineering.
-          </p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- RESEARCH -->
-  <section id="research">
-    <div class="container">
-      <h2 class="section-title">My <span>Research</span></h2>
-      <p class="intro">
-        Researching practical topics and exploring ideas that
-        help develop knowledge and a deeper understanding
-        of everyday life.
-      </p>
-
-      <div class="cards">
-
-        <article class="card">
-          <span class="tag">Research Paper 01</span>
-          <h3>Time Management</h3>
-          <p>
-            Exploring how planning, prioritising tasks, and
-            organising time can improve productivity and help
-            balance different responsibilities.
-          </p>
-          <a class="card-link"
-             href="https://docs.google.com/document/d/1892lruqE4pWER5NuEc0rSFKk2Bng9AQiclZRpqKGO-4/edit?usp=drive_link"
-             target="_blank" rel="noopener noreferrer">
-            Read Research Paper →
-          </a>
-        </article>
-
-        <article class="card">
-          <span class="tag">Research Paper 02</span>
-          <h3>Sleep</h3>
-          <p>
-            Understanding the importance of healthy sleep habits
-            and their connection with rest, memory, concentration,
-            recovery, and everyday well-being.
-          </p>
-          <a class="card-link"
-             href="https://docs.google.com/document/d/1rkSi1IAus7jF6PuBvSvYj-RfKxABkdP1j_CzRs5BSic/edit?usp=drive_link"
-             target="_blank" rel="noopener noreferrer">
-            Read Research Paper →
-          </a>
-        </article>
-
-        <article class="card">
-          <span class="tag">Research Paper 03</span>
-          <h3>Gut Health</h3>
-          <p>
-            Exploring the digestive system, gut microbiome,
-            beneficial microorganisms, nutrition, and the
-            relationship between gut health and overall well-being.
-          </p>
-          <a class="card-link"
-             href="https://docs.google.com/document/d/1i2KcRCWO8CZSRjl6H22auKxZKMcz9eV22b6eQFqMH98/edit?usp=drive_link"
-             target="_blank" rel="noopener noreferrer">
-            Read Research Paper →
-          </a>
-        </article>
-
-        <article class="card">
-          <span class="tag">Research Paper 04</span>
-          <h3>Habit Stacking</h3>
-          <p>
-            Exploring how connecting a new habit to an existing
-            routine can make positive habits easier to remember
-            and maintain. Understanding the importance of small
-            actions, consistency, and practical ways to build
-            better daily routines.
-          </p>
-          <a class="card-link"
-             href="https://docs.google.com/document/d/113WMaE2Iqize1bub22maqNyEOEyMGeENu5_SZt86BmI/edit?usp=drive_link"
-             target="_blank" rel="noopener noreferrer">
-            Read Research Paper →
-          </a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <h2 class="section-title">About <span>Me</span></h2>
-
-      <div class="about-text">
-        <p>
-          I enjoy learning by exploring, experimenting,
-          researching, and creating. My interests include
-          electronics, CAD, technology, research, and
-          creative problem-solving.
-        </p>
-        <br>
-        <p>
-          Through Zero to Maker, I take part in hands-on
-          making and creative projects that help me develop
-          practical skills and learn through experimentation.
-        </p>
-        <br>
-        <p>
-          Outside of making, I enjoy volleyball, cricket,
-          and sometimes football. I also take part in yoga
-          and bilateral activities. These activities help me
-          explore teamwork, coordination, balance, and discipline.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONNECT -->
-  <section id="connect">
-    <div class="container">
-      <h2 class="section-title">Let's <span>Connect</span></h2>
-
-      <div class="contact-card">
-        <h3>Explore My Other Portfolio</h3>
-        <p class="intro">
-          Visit my other portfolio website to discover
-          more about my work, interests, and maker journey.
-        </p>
-        <a class="button"
-           href="https://moksh-maker-flow.base44.app"
-           target="_blank" rel="noopener noreferrer">
-          Visit My Portfolio →
-        </a>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
 <footer>
   <p>© <span id="year"></span> Moksh Jadav. All rights reserved.</p>
 </footer>
-
-<script>
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-  const sections = document.querySelectorAll("main section");
-  const navLinks = document.querySelectorAll(".nav-links a");
-
-  window.addEventListener("scroll", () => {
-    let current = "home";
-
-    sections.forEach(section => {
-      if (window.scrollY >= section.offsetTop - 150) {
-        current = section.getAttribute("id");
-      }
-    });
-
-    navLinks.forEach(link => {
-      link.classList.toggle(
-        "active",
-        link.getAttribute("href") === "#" + current
-      );
-    });
-  });
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
+
+
+===== FILE: projects.html =====
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Moksh Jadav</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+<nav>
+  <a href="index.html" class="logo">MOKSH<span>.</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="learnings.html">Learnings</a>
+    <a href="research.html">Research</a>
+    <a href="about.html">About</a>
+    <a href="connect.html">Connect</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">What I Create</span>
+    <h1>My <span>Projects</span></h1>
+    <p>A collection of ideas, experiments, and projects that represent my interest in technology and making.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cards">
+
+      <article class="card">
+        <span class="tag">Project</span>
+        <h3>LifeLink</h3>
+        <p>A project focused on exploring an idea and presenting its purpose, concept, and potential impact.</p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Electronics</span>
+        <h3>Arduino Projects</h3>
+        <p>Hands-on experiments with Arduino, sensors, LEDs, and electronic components to understand how hardware and programming work together.</p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Research</span>
+        <h3>Research &amp; Presentations</h3>
+        <p>Exploring different subjects, organising information, and communicating ideas through research-based work.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Moksh Jadav. All rights reserved.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+
+===== FILE: learnings.html =====
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnings | Moksh Jadav</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+<nav>
+  <a href="index.html" class="logo">MOKSH<span>.</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="learnings.html" class="active">Learnings</a>
+    <a href="research.html">Research</a>
+    <a href="about.html">About</a>
+    <a href="connect.html">Connect</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Explore &amp; Discover</span>
+    <h1>My <span>Learnings</span></h1>
+    <p>Exploring ideas, innovations, and discoveries across technology, science, the environment, and creativity.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cards">
+
+      <article class="card">
+        <span class="tag">Artificial Intelligence</span>
+        <h3>Machine Learning &amp; Deep Learning</h3>
+        <p>Exploring how computers learn from data, identify patterns, and make intelligent predictions. Understanding neural networks, computer vision, logical thinking, experimentation, and technological innovation.</p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Environment &amp; Sustainability</span>
+        <h3>Environmental Responsibility</h3>
+        <p>Understanding nature protection, environmental conservation, biodiversity, tree plantation, patience, dedication, and the importance of creating a lasting positive impact.</p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Innovation &amp; Entrepreneurship</span>
+        <h3>The Maker Movement</h3>
+        <p>Exploring creativity, accessible technology, hands-on experimentation, prototyping, learning through failure, knowledge sharing, and entrepreneurial thinking.</p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Advanced Materials</span>
+        <h3>Aerogel</h3>
+        <p>Studying an extremely lightweight and porous material known for its thermal insulation properties and potential applications in aerospace, construction, scientific research, and engineering.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Moksh Jadav. All rights reserved.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+
+===== FILE: research.html =====
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research | Moksh Jadav</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+<nav>
+  <a href="index.html" class="logo">MOKSH<span>.</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="learnings.html">Learnings</a>
+    <a href="research.html" class="active">Research</a>
+    <a href="about.html">About</a>
+    <a href="connect.html">Connect</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Ideas &amp; Investigation</span>
+    <h1>My <span>Research</span></h1>
+    <p>Researching practical topics and exploring ideas that help develop knowledge and a deeper understanding of everyday life.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cards">
+
+      <article class="card">
+        <span class="tag">Research Paper 01</span>
+        <h3>Time Management</h3>
+        <p>Exploring how planning, prioritising tasks, and organising time can improve productivity and help balance different responsibilities.</p>
+        <a class="card-link" href="https://docs.google.com/document/d/1892lruqE4pWER5NuEc0rSFKk2Bng9AQiclZRpqKGO-4/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">Read Research Paper →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Research Paper 02</span>
+        <h3>Sleep</h3>
+        <p>Understanding the importance of healthy sleep habits and their connection with rest, memory, concentration, recovery, and everyday well-being.</p>
+        <a class="card-link" href="https://docs.google.com/document/d/1rkSi1IAus7jF6PuBvSvYj-RfKxABkdP1j_CzRs5BSic/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">Read Research Paper →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Research Paper 03</span>
+        <h3>Gut Health</h3>
+        <p>Exploring the digestive system, gut microbiome, beneficial microorganisms, nutrition, and the relationship between gut health and overall well-being.</p>
+        <a class="card-link" href="https://docs.google.com/document/d/1i2KcRCWO8CZSRjl6H22auKxZKMcz9eV22b6eQFqMH98/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">Read Research Paper →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Research Paper 04</span>
+        <h3>Habit Stacking</h3>
+        <p>Exploring how connecting a new habit to an existing routine can make positive habits easier to remember and maintain. Understanding the importance of small actions, consistency, and practical ways to build better daily routines.</p>
+        <a class="card-link" href="https://docs.google.com/document/d/113WMaE2Iqize1bub22maqNyEOEyMGeENu5_SZt86BmI/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">Read Research Paper →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Moksh Jadav. All rights reserved.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+
+===== FILE: about.html =====
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Moksh Jadav</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+<nav>
+  <a href="index.html" class="logo">MOKSH<span>.</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="learnings.html">Learnings</a>
+    <a href="research.html">Research</a>
+    <a href="about.html" class="active">About</a>
+    <a href="connect.html">Connect</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">A Little About Me</span>
+    <h1>About <span>Me</span></h1>
+    <p>Curiosity, creativity, and a continuous journey of learning and making.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="about-text">
+      <p>I enjoy learning by exploring, experimenting, researching, and creating. My interests include electronics, CAD, technology, research, and creative problem-solving.</p>
+
+      <p>Through Zero to Maker, I take part in hands-on making and creative projects that help me develop practical skills and learn through experimentation.</p>
+
+      <p>Outside of making, I enjoy volleyball, cricket, and sometimes football. I also take part in yoga and bilateral activities. These activities help me explore teamwork, coordination, balance, and discipline.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Moksh Jadav. All rights reserved.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+
+===== FILE: connect.html =====
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect | Moksh Jadav</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+<nav>
+  <a href="index.html" class="logo">MOKSH<span>.</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="learnings.html">Learnings</a>
+    <a href="research.html">Research</a>
+    <a href="about.html">About</a>
+    <a href="connect.html" class="active">Connect</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Stay Connected</span>
+    <h1>Let's <span>Connect</span></h1>
+    <p>Explore more of my work and maker journey through my other portfolio.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-card">
+      <span class="tag">My Website</span>
+      <h3>Explore My Other Portfolio</h3>
+      <p class="intro">Visit my other portfolio website to discover more about my work, interests, and maker journey.</p>
+      <a class="button" href="https://moksh-maker-flow.base44.app" target="_blank" rel="noopener noreferrer">Visit My Portfolio →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Moksh Jadav. All rights reserved.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+
+===== FILE: styles.css =====
+
+:root {
+  --background: #ffffff;
+  --surface: #f5faff;
+  --text: #142b45;
+  --muted: #60758c;
+  --blue: #2688df;
+  --blue-dark: #1268b5;
+  --border: #d7e9f8;
+  --shadow: 0 10px 30px rgba(38,100,155,.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 17px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo span,
+h1 span,
+.section-title span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 19px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--blue-dark);
+}
+
+.container {
+  width: min(1050px,90%);
+  margin: auto;
+}
+
+.hero {
+  min-height: 72vh;
+  display: flex;
+  align-items: center;
+  padding: 85px 0;
+  background: linear-gradient(120deg,#f1f8ff,#ffffff);
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.eyebrow,
+.tag {
+  color: var(--blue-dark);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(42px,7vw,70px);
+  line-height: 1.12;
+  margin: 20px 0;
+}
+
+.hero p,
+.intro,
+.page-hero p {
+  color: var(--muted);
+  max-width: 700px;
+  font-size: 16px;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 22px;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 7px;
+  transition: .25s;
+}
+
+.button:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+}
+
+.page-hero {
+  padding: 70px 0 45px;
+  background: #f1f8ff;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-hero h1 {
+  font-size: clamp(38px,6vw,58px);
+  margin: 12px 0;
+}
+
+.section {
+  padding: 58px 0 85px;
+}
+
+.section-title {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.intro {
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 27px;
+  box-shadow: var(--shadow);
+  transition: .25s;
+}
+
+.card:hover {
+  border-color: var(--blue);
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  font-size: 21px;
+  margin: 12px 0;
+  line-height: 1.35;
+}
+
+.card p,
+.about-text {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--blue-dark);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+.about-text {
+  max-width: 800px;
+  font-size: 16px;
+}
+
+.about-text p + p {
+  margin-top: 20px;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 30px;
+  max-width: 700px;
+  box-shadow: var(--shadow);
+}
+
+footer {
+  background: #f5faff;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media(max-width:700px) {
+  nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 60vh;
+  }
+
+  .section {
+    padding: 48px 0 65px;
+  }
+}
+
+
+===== FILE: script.js =====
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const currentPage =
+  location.pathname.split("/").pop() || "index.html";
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  if (link.getAttribute("href") === currentPage) {
+    link.classList.add("active");
+  }
+});
